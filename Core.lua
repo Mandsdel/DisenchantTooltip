@@ -45,6 +45,10 @@ local function formatQuantity(entry)
     return string.format(" (%d-%d)", entry.minQuantity, entry.maxQuantity)
 end
 
+local function formatProbability(probability)
+    return (string.format("%.2f", probability * 100):gsub("0+$", ""):gsub("%.$", ""))
+end
+
 local function isSecret(value)
     return type(issecretvalue) == "function" and issecretvalue(value) and true or false
 end
@@ -153,9 +157,9 @@ local function addDisenchantData(tooltip, tooltipData)
     for index = 1, math.min(3, #validEntries) do
         local entry = validEntries[index]
         tooltip:AddLine(string.format(
-            "%s - %.0f%%%s",
+            "%s - %s%%%s",
             entry.name,
-            entry.probability * 100,
+            formatProbability(entry.probability),
             formatQuantity(entry)
         ), 1, 1, 1)
     end

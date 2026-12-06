@@ -16,8 +16,13 @@ try {
         New-Item -ItemType Directory -Path $destination | Out-Null
     }
 
-    foreach ($file in 'DisenchantTooltip.toc', 'Core.lua', 'Spire.lua', 'Options.lua', 'Update-DisenchantData.ps1', 'Update Disenchant Data.cmd', 'README.md') {
+    foreach ($file in 'DisenchantTooltip.toc', 'Core.lua', 'Options.lua', 'Update-DisenchantData.ps1', 'Update Disenchant Data.cmd', 'README.md') {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination (Join-Path $destination $file) -Force
+    }
+
+    $obsoleteSpireFile = Join-Path $destination 'Spire.lua'
+    if (Test-Path -LiteralPath $obsoleteSpireFile -PathType Leaf) {
+        Remove-Item -LiteralPath $obsoleteSpireFile
     }
 
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Providers') -Destination $destination -Recurse -Force

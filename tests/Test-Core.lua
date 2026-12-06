@@ -16,9 +16,18 @@ DisenchantTooltipData = {
             { name = "Essence", probability = 0.25, minQuantity = 1, maxQuantity = 1, sampleSize = 5 },
             { name = "Dust", probability = 0.75, minQuantity = 1, maxQuantity = 2, sampleSize = 5 },
         },
+        [44] = {
+            { name = "Rare result", probability = 0.005, minQuantity = 1, maxQuantity = 1, sampleSize = 5 },
+            { name = "Common result", probability = 0.995, minQuantity = 1, maxQuantity = 1, sampleSize = 5 },
+        },
     },
 }
 assert(loadfile("Core.lua"))("DisenchantTooltip")
+
+local precisionLines = {}
+callback({ AddLine = function(_, text) precisionLines[#precisionLines + 1] = text end }, { id = 44 })
+assert(precisionLines[2] == "Common result - 99.5% (1)")
+assert(precisionLines[3] == "Rare result - 0.5% (1)")
 
 local function check(data, expectedCalls, expectedLines)
     local lines = {}

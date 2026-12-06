@@ -8,10 +8,7 @@ local description = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 description:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -18)
 description:SetWidth(500)
 description:SetJustifyH("LEFT")
-description:SetText("There are no configurable settings. Disenchant outcomes are shown automatically in item tooltips.\n\n"
-    .. "For the Enchantress' Spire workflow, use a macro containing:\n"
-    .. "#showtooltip Disenchant\n/click DisenchantTooltipSpireButton\n\n"
-    .. "Use /dtspire restore to retry restoring weapons, or /dtspire forget after restoring them manually.")
+description:SetText("There are no configurable settings. Disenchant outcomes are shown automatically in item tooltips.")
 
 local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_LOGIN")
